@@ -251,10 +251,15 @@ async def zoom_in(
         dynamic_max_zoom = min(max_zoom_by_size, target_zoom)
         dynamic_max_zoom = max(dynamic_max_zoom, 1.3)
 
-        duration_cmd = f'ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "{input_path}"'
-
-        process = await asyncio.create_subprocess_shell(
-            duration_cmd,
+        process = await asyncio.create_subprocess_exec(
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(input_path),
             stdout=asyncio.subprocess.PIPE,  # type: ignore
             stderr=asyncio.subprocess.PIPE,  # type: ignore
         )
